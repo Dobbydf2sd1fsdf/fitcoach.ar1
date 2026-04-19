@@ -1,0 +1,409 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+#page{width:100%;background:#080000;font-family:'Cairo',sans-serif;direction:rtl;color:#fff;overflow-x:hidden;}
+.section{padding:5rem 2rem;}
+.section-label{font-size:0.7rem;letter-spacing:3px;color:#c8102e;margin-bottom:0.5rem;text-transform:uppercase;}
+.section-title{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:900;margin-bottom:0.5rem;}
+.section-title .red{color:#c8102e;}
+.section-sub{color:rgba(255,255,255,0.45);font-size:0.85rem;line-height:1.7;max-width:480px;}
+.divider{width:48px;height:3px;background:#c8102e;border-radius:2px;margin:1rem 0 2rem;}
+/* NAV */
+#nav{background:rgba(8,0,0,0.95);border-bottom:1px solid rgba(200,16,46,0.15);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:50;}
+.nav-logo{font-size:1.1rem;font-weight:900;color:#fff;letter-spacing:2px;}
+.nav-logo span{color:#c8102e;}
+.nav-links{display:flex;gap:1.5rem;}
+.nav-links a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.8rem;transition:color 0.2s;cursor:pointer;}
+.nav-links a:hover{color:#fff;}
+.nav-cta{background:#c8102e;color:#fff;border:none;padding:8px 20px;border-radius:5px;font-family:inherit;font-size:0.78rem;font-weight:700;cursor:pointer;transition:all 0.2s;}
+.nav-cta:hover{background:#e01535;}
+/* PROGRAMS SECTION */
+.prog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:2rem;}
+.prog-card{background:rgba(255,255,255,0.03);border:1px solid rgba(200,16,46,0.15);border-radius:10px;padding:1.2rem;cursor:pointer;transition:all 0.3s;position:relative;overflow:hidden;}
+.prog-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(200,16,46,0.08),transparent);opacity:0;transition:opacity 0.3s;}
+.prog-card:hover::before{opacity:1;}
+.prog-card:hover{border-color:rgba(200,16,46,0.5);transform:translateY(-3px);}
+.prog-icon{width:40px;height:40px;background:rgba(200,16,46,0.12);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:0.8rem;}
+.prog-icon svg{width:20px;height:20px;fill:#c8102e;}
+.prog-card-title{font-size:0.88rem;font-weight:700;margin-bottom:0.3rem;}
+.prog-card-sub{font-size:0.72rem;color:rgba(255,255,255,0.45);line-height:1.5;margin-bottom:0.8rem;}
+.prog-badge{font-size:0.65rem;padding:3px 10px;border-radius:20px;background:rgba(200,16,46,0.15);color:#ff6b8a;border:1px solid rgba(200,16,46,0.2);display:inline-block;}
+/* FEATURES */
+#features{background:rgba(255,255,255,0.01);}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:2rem;}
+.feat-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:1.5rem;transition:all 0.3s;}
+.feat-card:hover{background:rgba(200,16,46,0.06);border-color:rgba(200,16,46,0.25);}
+.feat-circle{width:48px;height:48px;border-radius:50%;background:rgba(200,16,46,0.1);border:1px solid rgba(200,16,46,0.2);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;}
+.feat-circle svg{width:22px;height:22px;fill:#c8102e;}
+.feat-title{font-size:0.9rem;font-weight:700;margin-bottom:0.5rem;}
+.feat-desc{font-size:0.75rem;color:rgba(255,255,255,0.45);line-height:1.7;}
+/* CALORIES CALC */
+#calc{background:linear-gradient(180deg,#080000 0%,#120005 50%,#080000 100%);}
+.calc-wrap{max-width:520px;margin:0 auto;}
+.calc-box{background:rgba(255,255,255,0.03);border:1px solid rgba(200,16,46,0.2);border-radius:16px;padding:2rem;margin-top:2rem;}
+.calc-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.calc-label{font-size:0.72rem;color:rgba(255,255,255,0.5);margin-bottom:4px;}
+.calc-input{width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:6px;color:#fff;font-family:inherit;font-size:0.82rem;padding:8px 12px;outline:none;transition:border-color 0.2s;}
+.calc-input:focus{border-color:#c8102e;}
+.radio-group{display:flex;gap:8px;}
+.radio-btn{flex:1;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:6px;padding:7px;text-align:center;font-family:inherit;font-size:0.75rem;color:rgba(255,255,255,0.6);cursor:pointer;transition:all 0.2s;}
+.radio-btn.active{background:rgba(200,16,46,0.15);border-color:#c8102e;color:#fff;}
+.goal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px;}
+.goal-btn{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:8px;text-align:center;cursor:pointer;transition:all 0.2s;}
+.goal-btn.active{background:rgba(200,16,46,0.12);border-color:#c8102e;}
+.goal-btn .g-icon{font-size:1.1rem;margin-bottom:2px;}
+.goal-btn .g-txt{font-size:0.68rem;color:rgba(255,255,255,0.6);}
+.goal-btn.active .g-txt{color:#fff;}
+.calc-result{background:rgba(200,16,46,0.08);border:1px solid rgba(200,16,46,0.25);border-radius:10px;padding:1.2rem;margin-top:16px;display:none;}
+.calc-result.show{display:block;}
+.result-num{font-size:2.2rem;font-weight:900;color:#c8102e;}
+.result-unit{font-size:0.75rem;color:rgba(255,255,255,0.5);margin-top:2px;}
+.result-row{display:flex;justify-content:space-between;margin-top:12px;gap:8px;}
+.result-item{flex:1;text-align:center;background:rgba(255,255,255,0.03);border-radius:6px;padding:8px;}
+.result-item-num{font-size:1rem;font-weight:700;color:#ff6b8a;}
+.result-item-lbl{font-size:0.65rem;color:rgba(255,255,255,0.4);margin-top:2px;}
+.calc-submit{width:100%;background:#c8102e;border:none;color:#fff;font-family:inherit;font-size:0.88rem;font-weight:700;padding:12px;border-radius:8px;cursor:pointer;transition:all 0.2s;margin-top:16px;}
+.calc-submit:hover{background:#e01535;}
+/* TRANSFORMATIONS */
+.trans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:2rem;}
+.trans-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;overflow:hidden;transition:all 0.3s;}
+.trans-card:hover{border-color:rgba(200,16,46,0.3);transform:translateY(-4px);}
+.trans-header{background:rgba(200,16,46,0.08);padding:1rem;display:flex;align-items:center;gap:10px;}
+.trans-avatar{width:38px;height:38px;border-radius:50%;background:rgba(200,16,46,0.2);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:0.85rem;color:#ff6b8a;}
+.trans-name{font-size:0.85rem;font-weight:700;}
+.trans-prog{font-size:0.7rem;color:rgba(255,255,255,0.45);}
+.trans-body{padding:1rem;}
+.trans-stats{display:flex;gap:8px;margin-bottom:0.8rem;}
+.trans-stat{flex:1;background:rgba(255,255,255,0.04);border-radius:6px;padding:6px;text-align:center;}
+.trans-stat-num{font-size:0.95rem;font-weight:700;color:#c8102e;}
+.trans-stat-lbl{font-size:0.6rem;color:rgba(255,255,255,0.4);}
+.trans-quote{font-size:0.72rem;color:rgba(255,255,255,0.5);line-height:1.6;font-style:italic;}
+/* FOOTER */
+#footer{background:#040000;border-top:1px solid rgba(200,16,46,0.15);padding:3rem 2rem 2rem;}
+.footer-inner{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2rem;margin-bottom:2rem;}
+.footer-brand{font-size:1.2rem;font-weight:900;margin-bottom:0.6rem;}
+.footer-brand span{color:#c8102e;}
+.footer-desc{font-size:0.75rem;color:rgba(255,255,255,0.35);line-height:1.7;}
+.footer-col-title{font-size:0.75rem;font-weight:700;margin-bottom:0.8rem;color:rgba(255,255,255,0.7);}
+.footer-link{display:block;font-size:0.72rem;color:rgba(255,255,255,0.35);text-decoration:none;margin-bottom:0.4rem;transition:color 0.2s;cursor:pointer;}
+.footer-link:hover{color:#fff;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.05);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;}
+.footer-copy{font-size:0.7rem;color:rgba(255,255,255,0.25);}
+.footer-cta{background:transparent;border:1px solid rgba(200,16,46,0.4);color:#c8102e;font-family:inherit;font-size:0.75rem;padding:8px 20px;border-radius:5px;cursor:pointer;transition:all 0.2s;}
+.footer-cta:hover{background:rgba(200,16,46,0.1);}
+/* RED LINE SEPARATOR */
+.red-line{height:1px;background:linear-gradient(90deg,transparent,#c8102e,transparent);margin:0 2rem;}
+/* SECTION HEADER LAYOUT */
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;}
+.sec-head-right{}
+.see-all{background:transparent;border:1px solid rgba(200,16,46,0.3);color:#c8102e;font-family:inherit;font-size:0.75rem;padding:7px 16px;border-radius:5px;cursor:pointer;transition:all 0.2s;}
+.see-all:hover{background:rgba(200,16,46,0.08);}
+/* SCROLL ANIMATIONS */
+.fade-in{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.fade-in.visible{opacity:1;transform:translateY(0);}
+</style>
+
+<div id="page">
+
+<div id="nav">
+  <div class="nav-logo">Fit<span>Coach</span>.ar</div>
+  <div class="nav-links">
+    <a>الرئيسية</a>
+    <a>البرامج</a>
+    <a>المميزات</a>
+    <a>الحاسبة</a>
+    <a>التحولات</a>
+    <a>تواصل معنا</a>
+  </div>
+  <button class="nav-cta">ابدأ الآن</button>
+</div>
+
+<div class="red-line"></div>
+
+<div class="section fade-in" id="programs">
+  <div class="sec-head">
+    <div class="sec-head-right">
+      <div class="section-label">البرامج التدريبية</div>
+      <div class="section-title">اختر <span class="red">برنامجك المثالي</span></div>
+    </div>
+    <button class="see-all">عرض الكل</button>
+  </div>
+  <div class="divider"></div>
+  <div class="prog-grid">
+    <div class="prog-card">
+      <div class="prog-icon"><svg viewBox="0 0 24 24"><path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43L22 16.29l-1.43-1.43z"/></svg></div>
+      <div class="prog-card-title">حرق الدهون</div>
+      <div class="prog-card-sub">برنامج مكثف لحرق الدهون وتحسين اللياقة</div>
+      <div class="prog-badge">8 أسابيع</div>
+    </div>
+    <div class="prog-card">
+      <div class="prog-icon"><svg viewBox="0 0 24 24"><path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43L22 16.29l-1.43-1.43z"/></svg></div>
+      <div class="prog-card-title">بناء العضلات</div>
+      <div class="prog-card-sub">تضخيم وتشكيل الجسم بأسرع وقت</div>
+      <div class="prog-badge">12 أسبوع</div>
+    </div>
+    <div class="prog-card">
+      <div class="prog-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg></div>
+      <div class="prog-card-title">لياقة وتحمل</div>
+      <div class="prog-card-sub">تمارين الكارديو وزيادة الطاقة</div>
+      <div class="prog-badge">6 أسابيع</div>
+    </div>
+    <div class="prog-card">
+      <div class="prog-icon"><svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg></div>
+      <div class="prog-card-title">رياضة بالمنزل</div>
+      <div class="prog-card-sub">تمارين بدون معدات في البيت</div>
+      <div class="prog-badge">بدون أدوات</div>
+    </div>
+  </div>
+</div>
+
+<div class="red-line"></div>
+
+<div class="section fade-in" id="features">
+  <div class="section-label">لماذا FitCoach.ar</div>
+  <div class="section-title">كل اللي تحتاجه <span class="red">في مكان واحد</span></div>
+  <div class="divider"></div>
+  <div class="feat-grid">
+    <div class="feat-card">
+      <div class="feat-circle">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+      </div>
+      <div class="feat-title">غذاء متكامل</div>
+      <div class="feat-desc">خطة تغذية مخصصة تناسب هدفك وجسمك مع تتبع السعرات يومياً</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-circle">
+        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg>
+      </div>
+      <div class="feat-title">متابعة يومية</div>
+      <div class="feat-desc">مدربك الشخصي يتابع تقدمك كل يوم ويعدّل البرنامج حسب نتائجك</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-circle">
+        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+      </div>
+      <div class="feat-title">تمارين متخصصة</div>
+      <div class="feat-desc">120+ برنامج تدريبي بفيديوهات احترافية ومحتوى عربي حصري</div>
+    </div>
+  </div>
+</div>
+
+<div class="red-line"></div>
+
+<div class="section fade-in" id="calc">
+  <div style="text-align:center;">
+    <div class="section-label" style="text-align:center;">أداة ذكية</div>
+    <div class="section-title" style="text-align:center;">حاسبة <span class="red">السعرات الذكية</span></div>
+    <div style="font-size:0.8rem;color:rgba(255,255,255,0.4);margin-top:0.3rem;">احسب احتياجك اليومي من السعرات بدقة</div>
+  </div>
+  <div class="calc-wrap">
+    <div class="calc-box">
+      <div class="calc-row">
+        <div>
+          <div class="calc-label">العمر</div>
+          <input class="calc-input" type="number" id="c-age" placeholder="25" min="10" max="100">
+        </div>
+        <div>
+          <div class="calc-label">الوزن (كجم)</div>
+          <input class="calc-input" type="number" id="c-weight" placeholder="70" min="30" max="250">
+        </div>
+      </div>
+      <div class="calc-row">
+        <div>
+          <div class="calc-label">الطول (سم)</div>
+          <input class="calc-input" type="number" id="c-height" placeholder="175" min="100" max="250">
+        </div>
+        <div>
+          <div class="calc-label">الجنس</div>
+          <div class="radio-group">
+            <div class="radio-btn active" id="r-male" onclick="setGender('male')">ذكر</div>
+            <div class="radio-btn" id="r-female" onclick="setGender('female')">أنثى</div>
+          </div>
+        </div>
+      </div>
+      <div class="calc-label" style="margin-bottom:8px;">مستوى النشاط</div>
+      <div style="margin-bottom:12px;">
+        <select class="calc-input" id="c-activity">
+          <option value="1.2">خامل (بدون رياضة)</option>
+          <option value="1.375">خفيف (1-3 أيام/أسبوع)</option>
+          <option value="1.55" selected>متوسط (3-5 أيام/أسبوع)</option>
+          <option value="1.725">مكثف (6-7 أيام/أسبوع)</option>
+          <option value="1.9">رياضي محترف</option>
+        </select>
+      </div>
+      <div class="calc-label" style="margin-bottom:8px;">هدفك</div>
+      <div class="goal-grid">
+        <div class="goal-btn active" id="g-lose" onclick="setGoal('lose')">
+          <div class="g-icon">↓</div>
+          <div class="g-txt">خسارة وزن</div>
+        </div>
+        <div class="goal-btn" id="g-maintain" onclick="setGoal('maintain')">
+          <div class="g-icon">→</div>
+          <div class="g-txt">الحفاظ</div>
+        </div>
+        <div class="goal-btn" id="g-gain" onclick="setGoal('gain')">
+          <div class="g-icon">↑</div>
+          <div class="g-txt">بناء عضلات</div>
+        </div>
+      </div>
+      <button class="calc-submit" onclick="calcCals()">احسب السعرات</button>
+      <div class="calc-result" id="calc-result">
+        <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:4px;">
+          <div class="result-num" id="res-cal">2200</div>
+          <div style="font-size:0.8rem;color:rgba(255,255,255,0.4);">سعرة/يوم</div>
+        </div>
+        <div class="result-unit" id="res-label">لخسارة 0.5 كجم/أسبوع</div>
+        <div class="result-row">
+          <div class="result-item">
+            <div class="result-item-num" id="res-p">150</div>
+            <div class="result-item-lbl">بروتين (جم)</div>
+          </div>
+          <div class="result-item">
+            <div class="result-item-num" id="res-c">220</div>
+            <div class="result-item-lbl">كارب (جم)</div>
+          </div>
+          <div class="result-item">
+            <div class="result-item-num" id="res-f">65</div>
+            <div class="result-item-lbl">دهون (جم)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="red-line"></div>
+
+<div class="section fade-in" id="transformations">
+  <div class="sec-head">
+    <div class="sec-head-right">
+      <div class="section-label">نتائج حقيقية</div>
+      <div class="section-title">تحولات <span class="red">حقيقية</span></div>
+    </div>
+    <button class="see-all">المزيد</button>
+  </div>
+  <div class="divider"></div>
+  <div class="trans-grid">
+    <div class="trans-card">
+      <div class="trans-header">
+        <div class="trans-avatar">سم</div>
+        <div>
+          <div class="trans-name">سامي محمد</div>
+          <div class="trans-prog">برنامج حرق الدهون</div>
+        </div>
+      </div>
+      <div class="trans-body">
+        <div class="trans-stats">
+          <div class="trans-stat"><div class="trans-stat-num">-18</div><div class="trans-stat-lbl">كجم</div></div>
+          <div class="trans-stat"><div class="trans-stat-num">90</div><div class="trans-stat-lbl">يوم</div></div>
+          <div class="trans-stat"><div class="trans-stat-num">98%</div><div class="trans-stat-lbl">رضا</div></div>
+        </div>
+        <div class="trans-quote">"غيّر حياتي بالكامل، أحسّ بطاقة مش طبيعية الحين"</div>
+      </div>
+    </div>
+    <div class="trans-card">
+      <div class="trans-header">
+        <div class="trans-avatar" style="background:rgba(255,107,138,0.15);color:#ff8fa3;">خع</div>
+        <div>
+          <div class="trans-name">خالد عادل</div>
+          <div class="trans-prog">برنامج بناء العضلات</div>
+        </div>
+      </div>
+      <div class="trans-body">
+        <div class="trans-stats">
+          <div class="trans-stat"><div class="trans-stat-num">+12</div><div class="trans-stat-lbl">كجم عضل</div></div>
+          <div class="trans-stat"><div class="trans-stat-num">120</div><div class="trans-stat-lbl">يوم</div></div>
+          <div class="trans-stat"><div class="trans-stat-num">100%</div><div class="trans-stat-lbl">رضا</div></div>
+        </div>
+        <div class="trans-quote">"النتائج فاقت توقعاتي، المدرب محترف جداً"</div>
+      </div>
+    </div>
+    <div class="trans-card">
+      <div class="trans-header">
+        <div class="trans-avatar" style="background:rgba(200,16,46,0.2);color:#ff4d6d;">أس</div>
+        <div>
+          <div class="trans-name">أحمد سعيد</div>
+          <div class="trans-prog">لياقة وتحمل</div>
+        </div>
+      </div>
+      <div class="trans-body">
+        <div class="trans-stats">
+          <div class="trans-stat"><div class="trans-stat-num">-10</div><div class="trans-stat-lbl">كجم</div></div>
+          <div class="trans-stat"><div class="trans-stat-num">60</div><div class="trans-stat-lbl">يوم</div></div>
+          <div class="trans-stat"><div class="trans-stat-num">97%</div><div class="trans-stat-lbl">رضا</div></div>
+        </div>
+        <div class="trans-quote">"أسرع تحول في حياتي، البرنامج واضح وسهل"</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="red-line"></div>
+
+<div id="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Fit<span>Coach</span>.ar</div>
+      <div class="footer-desc">منصة التدريب الرياضي العربية الأولى — برامج احترافية مصممة خصيصاً لك مع أفضل المدربين العرب.</div>
+    </div>
+    <div>
+      <div class="footer-col-title">روابط سريعة</div>
+      <a class="footer-link">الرئيسية</a>
+      <a class="footer-link">البرامج</a>
+      <a class="footer-link">التحولات</a>
+      <a class="footer-link">تواصل معنا</a>
+    </div>
+    <div>
+      <div class="footer-col-title">البرامج</div>
+      <a class="footer-link">حرق الدهون</a>
+      <a class="footer-link">بناء العضلات</a>
+      <a class="footer-link">لياقة وتحمل</a>
+      <a class="footer-link">رياضة بالمنزل</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 FitCoach.ar — جميع الحقوق محفوظة</div>
+    <button class="footer-cta">ابدأ رحلتك الآن</button>
+  </div>
+</div>
+
+</div>
+
+<script>
+let gender='male',goal='lose';
+function setGender(g){
+  gender=g;
+  document.getElementById('r-male').className='radio-btn'+(g==='male'?' active':'');
+  document.getElementById('r-female').className='radio-btn'+(g==='female'?' active':'');
+}
+function setGoal(g){
+  goal=g;
+  ['lose','maintain','gain'].forEach(x=>{
+    document.getElementById('g-'+x).className='goal-btn'+(x===g?' active':'');
+  });
+}
+function calcCals(){
+  const age=parseFloat(document.getElementById('c-age').value)||25;
+  const w=parseFloat(document.getElementById('c-weight').value)||70;
+  const h=parseFloat(document.getElementById('c-height').value)||175;
+  const act=parseFloat(document.getElementById('c-activity').value)||1.55;
+  let bmr=gender==='male'?(10*w+6.25*h-5*age+5):(10*w+6.25*h-5*age-161);
+  let tdee=Math.round(bmr*act);
+  let cal=tdee,lbl='';
+  if(goal==='lose'){cal=Math.round(tdee-500);lbl='لخسارة 0.5 كجم/أسبوع';}
+  else if(goal==='maintain'){cal=tdee;lbl='للحفاظ على وزنك الحالي';}
+  else{cal=Math.round(tdee+300);lbl='لبناء العضلات تدريجياً';}
+  document.getElementById('res-cal').textContent=cal;
+  document.getElementById('res-label').textContent=lbl;
+  document.getElementById('res-p').textContent=Math.round(w*2);
+  document.getElementById('res-c').textContent=Math.round(cal*0.45/4);
+  document.getElementById('res-f').textContent=Math.round(cal*0.25/9);
+  const r=document.getElementById('calc-result');
+  r.classList.add('show');
+}
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:0.1});
+document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+</script>
